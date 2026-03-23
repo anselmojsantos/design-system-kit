@@ -1,73 +1,101 @@
-# React + TypeScript + Vite
+# Design System Kit
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema de design construído do zero com React, TypeScript e CSS Modules — sem dependência de bibliotecas de estilo externas. Desenvolvido como parte de um plano de estudos focado em arquitetura de software, acessibilidade e boas práticas para o mercado.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 18** com hooks e padrões modernos de componentes
+- **TypeScript** em strict mode — sem `any`, sem atalhos
+- **Vite** como bundler e dev server
+- **CSS Modules** para escopo de estilos por componente
+- **ESLint** + **jsx-a11y** para qualidade de código e acessibilidade em tempo de lint
+- **Prettier** para formatação consistente
+- **Conventional Commits** para histórico legível
 
-## React Compiler
+## Princípios
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Atomic Design** — componentes organizados em átomos, moléculas, organismos e templates. Cada camada só conhece a camada abaixo dela.
 
-## Expanding the ESLint configuration
+**Design Tokens** — todas as decisões de design (cor, tipografia, espaçamento) vivem em tokens TypeScript com `as const`. Componentes nunca usam valores brutos.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Acessibilidade por padrão** — todos os componentes seguem WCAG 2.1 AA. Estados de foco visíveis, ARIA correto, contraste mínimo de 4.5:1, área de toque mínima de 44px.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Tema claro e escuro** — troca via CSS custom properties no `:root`. Nenhum componente precisa saber em qual tema está.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Estrutura do projeto
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── design-system/
+│   ├── tokens/
+│   │   ├── primitives/
+│   │   │   └── colors.ts         # paleta bruta — nunca usada diretamente
+│   │   └── semantic/
+│   │       ├── colors.ts         # tokens com intenção (action, danger, text...)
+│   │       ├── typography.ts     # escala de fonte, pesos, line-height
+│   │       └── spacing.ts        # escala de 4px + border radius
+│   ├── components/
+│   │   ├── atoms/                # Button, Input, Text, Badge
+│   │   └── molecules/            # FormField, Card
+│   └── theme/
+│       ├── GlobalStyles.tsx      # injeta CSS custom properties no :root
+│       └── ThemeProvider.tsx     # contexto de tema com toggle
+├── app/
+│   └── App.tsx
+└── main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Como rodar
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# instalar dependências
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# servidor de desenvolvimento (abre em http://localhost:5173)
+npm run dev
+
+# checar tipos TypeScript
+npx tsc --noEmit
+
+# lint
+npm run lint
+
+# formatar código
+npm run format
+
+# build de produção
+npm run build
 ```
+
+## Módulos do plano de estudos
+
+| Módulo | Conteúdo | Status |
+|--------|----------|--------|
+| R1 | Design System — tokens, átomos, tema | 🔨 Em andamento |
+| R2 | Estado avançado — Zustand, Context, derived state | ⏳ Próximo |
+| R3 | Padrões de componentes — Compound, Headless, HOC | ⏳ |
+| R4 | Performance — memo, Suspense, lazy, profiling | ⏳ |
+
+## Acessibilidade
+
+Todos os componentes são testados com:
+
+- Navegação completa por teclado (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Esc`)
+- Leitores de tela (VoiceOver / NVDA)
+- Contraste WCAG AA (mínimo 4.5:1 para texto normal, 3:1 para texto grande)
+- Área de toque mínima de 44×44px em elementos interativos
+
+## Convenção de commits
+
+```
+feat:      nova funcionalidade
+fix:       correção de bug
+chore:     configuração, dependências, build
+refactor:  mudança sem alterar comportamento externo
+docs:      documentação
+style:     formatação, sem alteração de lógica
+```
+
+## Licença
+
+MIT

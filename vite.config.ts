@@ -9,6 +9,7 @@ export default defineConfig({
       '@': resolve(__dirname, './src'),
       '@ds': resolve(__dirname, './src/design-system'),
       '@tokens': resolve(__dirname, './src/design-system/tokens'),
+      '@theme': resolve(__dirname, './src/design-system/theme'),
       '@atoms': resolve(__dirname, './src/design-system/components/atoms'),
       '@molecules': resolve(__dirname, './src/design-system/components/molecules'),
     },
